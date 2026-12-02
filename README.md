@@ -34,7 +34,7 @@ El sistema emplea una **estrategia híbrida de persistencia**:
 * **`ORDENES_TRABAJO`:** Almacena órdenes creadas y administradas por el Supervisor (`id`, `cliente`, `direccion`, `descripcion`, `rutTecnico`, `estado`, `fechaCreacion`) y consultadas/actualizadas por el Técnico (`"Por hacer"`, `"En proceso"`, `"Terminado"`, `"Rechazado"` / estados operativos equivalentes).
 * **`UBICACIONES_GPS` / Jornadas:** Registra marcas de entrada y salida y coordenadas/ubicación GPS por RUT (`rut`, `latitud`, `longitud`, `direccion`, `fechaHora`).
 
-> **Nota de seguridad:** Las credenciales y parámetros de conexión a base de datos (`DB_USER`, `DB_PASSWORD`, puertos, URLs o secretos) se gestionan mediante variables de entorno (`.env` en entorno local, excluido mediante `.gitignore`, o variables de entorno en Docker / AWS) y **nunca** se suben al repositorio.
+> **Nota de seguridad:** Las credenciales de la base de datos (`DB_USER`, `DB_PASSWORD`, puertos, URLs o secretos) se gestionan mediante variables de entorno (`.env` en entorno local, excluido mediante `.gitignore`, o variables de entorno en Docker / AWS) y **nunca** se suben al repositorio.
 
 ---
 
@@ -52,3 +52,14 @@ DB_USER=postgres
 DB_PASSWORD=tu_password_de_prueba
 DB_NAME=electromechanics_db
 DB_PORT=5432
+
+### Levantamiento de servicios
+1. Verifica que el archivo `.env` exista en la raíz del módulo correspondiente y no esté rastreado por Git.
+2. Levanta los contenedores con Docker Compose desde la carpeta del servicio/proyecto:
+   ```bash
+   docker compose up -d --build
+
+Comprueba el estado de los contenedores y los logs del servicio antes de realizar pruebas desde la aplicación móvil:
+
+docker compose ps
+docker compose logs -f
