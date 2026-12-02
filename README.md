@@ -52,14 +52,14 @@ DB_USER=postgres
 DB_PASSWORD=tu_password_de_prueba
 DB_NAME=electromechanics_db
 DB_PORT=5432
-
+```
 ### Levantamiento de servicios
 1. Verifica que el archivo `.env` exista en la raíz del módulo correspondiente y no esté rastreado por Git.
 2. Levanta los contenedores con Docker Compose desde la carpeta del servicio/proyecto:
    ```bash
    docker compose up -d --build
 
-Comprueba el estado de los contenedores y los logs del servicio antes de realizar pruebas desde la aplicación móvil:
-
-docker compose ps
-docker compose logs -f
+3. Comprueba el estado de los contenedores y los logs del servicio antes de realizar pruebas desde la aplicación móvil:
+   ```bash
+   docker compose ps
+   docker compose logs -f
