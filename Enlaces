@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enlaces a Repositorios, Tablero Ágil y Video Demostrativo</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #dceeff;
+      color: #111827;
+      margin: 0;
+      padding: 28px 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .panel {
+      background: #ffffff;
+      max-width: 640px;
+      width: 100%;
+      border-radius: 10px;
+      border-top: 8px solid #1a73e8;
+      padding: 28px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin-top: 0;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+    .item {
+      margin-bottom: 18px;
+      line-height: 1.5;
+      font-size: 1rem;
+    }
+    .item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+    a {
+      color: #1a73e8;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h1>Enlaces a Repositorios (GitHub), Tablero Ágil (Trello) y Video Demostrativo.</h1>
+
+    <div class="item">
+      <strong>Repositorio AppMovil-Electromechanics:</strong>
+      <a href="https://github.com/JavieraGalvez/AppMovil-Electromechanics.git" target="_blank" rel="noopener">
+        https://github.com/JavieraGalvez/AppMovil-Electromechanics.git
+      </a>
+    </div>
+
+    <div class="item">
+      <strong>Repositorio Backend-Electromechanics:</strong>
+      <a href="https://github.com/Marcelo1826/Backend-Electromechanics.git" target="_blank" rel="noopener">
+        https://github.com/Marcelo1826/Backend-Electromechanics.git
+      </a>
+    </div>
+
+    <div class="item">
+      <strong>Tablero ágil Electromechanics Móvil:</strong>
+      <a href="https://trello.com/invite/b/6b0fc22cc9c7c847e816eed3/ATTI3610fbd2c4bb88fdbc200db32c788f6bF7DC45FA/elecctromechanics-movil" target="_blank" rel="noopener">
+        https://trello.com/invite/b/6b0fc22cc9c7c847e816eed3/ATTI3610fbd2c4bb88fdbc200db32c788f6bF7DC45FA/elecctromechanics-movil
+      </a>
+    </div>
+
+    <div class="item">
+      <strong>Video demostrativo:</strong>
+      <a href="https://drive.google.com/drive/folders/1V9qvVrV5VUXe7Y3_Ge_ihuUWV5nK1Wpr" target="_blank" rel="noopener">
+        Video demostrativo de la ejecución de la aplicación
+      </a>
+    </div>
+  </div>
+</body>
+</html>
