@@ -1,65 +1,66 @@
-# Base de Datos y Persistencia — Electromechanics Ingeniería SpA
+# AppMovil-Electromechanics
 
-Documentación técnica de la capa de persistencia local (**SQLite / Room**) en la aplicación móvil Android y la base de datos relacional remota (**PostgreSQL** con **Spring Data JPA**, **Docker** y entorno de pruebas en **AWS**) para los microservicios del sistema **Electromechanics Móvil** (MVP académico).
+**Sistema Móvil de Registro de Jornada y Seguimiento de Tareas de Mantención (MVP) — Electromechanics Ingeniería SpA**
 
-> **Aviso de alcance y privacidad:** Este proyecto corresponde a un prototipo funcional (MVP) en entorno de pruebas/simulación para validación académica y no contempla despliegue comercial productivo. En cumplimiento de la normativa vigente de protección de datos personales, toda la información de prueba utilizada es ficticia y anonimizada.
+* **Repositorio:** https://github.com/JavieraGalvez/AppMovil-Electromechanics.git
+* **Tablero Ágil:** https://trello.com/invite/b/6ac69958f1d4046e691fc2c6/ATTI3c9b30e805669fa6aebfe483425e1789B598AF6E/app-movil-electromechanics
+* **Estado del proyecto:** MVP completado y consolidado para cierre y defensa técnica (diciembre de 2026).
 
----
-
-## 1. Roles y Responsabilidades
-
-* **Técnico en Terreno / Aportes en BD y Backend-Móvil:** Participación en el diseño y validación de entidades locales/remotas, flujos de marcación de jornada con GPS, consulta y actualización de estado de órdenes de trabajo y registro de actividades/evidencias.
-* **Supervisor de Operaciones / Aportes en BD y Backend-Móvil:** Participación en el modelado de datos para creación y asignación de órdenes de trabajo, seguimiento de estados, auditoría de jornadas/ubicaciones y coordinación de integración entre servicios.
+> **Alcance, entorno de prueba y anonimización:** Este proyecto corresponde a un Producto Mínimo Viable (MVP) desarrollado con fines académicos y demostrativos en un entorno de prueba/simulación (sin despliegue comercial productivo). Todos los usuarios, nombres, RUTs, direcciones, credenciales, coordenadas y registros presentes en el código, capturas o demostraciones corresponden exclusivamente a **datos ficticios de prueba**.
 
 ---
 
-## 2. Arquitectura de Persistencia
+## Descripción del Proyecto
 
-El sistema emplea una **estrategia híbrida de persistencia**:
-
-1. **Persistencia Local en Android (SQLite mediante Room):** Almacena sesión y credenciales locales de prueba (`UsuarioEntity`) junto con soporte local de entidades (`OrdenTrabajoEntity`, `ActividadEntity`, `RegistroJornadaEntity`) en la base de datos `Myapp_database.db`, favoreciendo la operación en terreno y la continuidad ante intermitencias de red.
-2. **Persistencia Remota en Microservicios (PostgreSQL + Spring Data JPA):** Gestiona los datos operativos compartidos entre los perfiles de **Supervisor** y **Técnico** a través de microservicios (`ordenes` / `ms-ordenes-trabajo` y `ms-jornadas-gps`), ejecutados en contenedores **Docker** (entorno local y/o instancia **EC2 en AWS** para pruebas).
+Aplicación móvil nativa Android desarrollada para **ELECTROMECHANICS INGENIERÍA SpA** en la asignatura **DSY1105**. Centraliza y ordena el flujo de mantención industrial en terreno, permitiendo operar según perfil (técnico o supervisor), registrar jornadas con ubicación y dirección, consultar y actualizar órdenes de trabajo, completar actividades y adjuntar evidencia fotográfica, reduciendo la dependencia de planillas o registros manuales en papel.
 
 ---
 
-## 3. Modelo de Datos y Entidades
+## Integrantes del Equipo
 
-### Base de Datos Local (Room — `Myapp_database.db`)
-* **`users` (`UsuarioEntity`):** Gestión de usuarios de prueba, credenciales y rol operativo en SQLite local para inicio y cierre de sesión.
-* **`ordenes_trabajo` (`OrdenTrabajoEntity`):** Órdenes de trabajo asociadas a usuario/técnico, cliente, dirección, descripción, fecha y estado.
-* **`ActividadEntity`:** Registro de avances técnicos, estado actual, observaciones y ubicación vinculada a la actividad u orden.
-* **`registro_jornada` (`RegistroJornadaEntity`):** Marcas de jornada (`fecha`, `horaEntrada`, `horaSalida`, `usuarioId`).
-
-### Base de Datos Relacional Remota (PostgreSQL)
-* **`ORDENES_TRABAJO`:** Almacena órdenes creadas y administradas por el Supervisor (`id`, `cliente`, `direccion`, `descripcion`, `rutTecnico`, `estado`, `fechaCreacion`) y consultadas/actualizadas por el Técnico (`"Por hacer"`, `"En proceso"`, `"Terminado"`, `"Rechazado"` / estados operativos equivalentes).
-* **`UBICACIONES_GPS` / Jornadas:** Registra marcas de entrada y salida y coordenadas/ubicación GPS por RUT (`rut`, `latitud`, `longitud`, `direccion`, `fechaHora`).
-
-> **Nota de seguridad:** Las credenciales de la base de datos (`DB_USER`, `DB_PASSWORD`, puertos, URLs o secretos) se gestionan mediante variables de entorno (`.env` en entorno local, excluido mediante `.gitignore`, o variables de entorno en Docker / AWS) y **nunca** se suben al repositorio.
+* **Marcelo Fernández**
+* **Javiera Gálvez**
 
 ---
 
-## 4. Configuración y Ejecución con Docker / PostgreSQL
+## Funcionalidades Principales
 
-### Requisitos previos
-* **Docker** y **Docker Compose** instalados.
-* Variables de entorno configuradas según el entorno de ejecución (local o instancia de prueba).
+* **Autenticación y Gestión de Sesión:** Flujos de inicio de sesión y registro con validación de datos de prueba, manejo de sesión local y navegación diferenciada según rol operativo o supervisión.
+* **Control de Jornada y Geolocalización (GPS):** Registro de entrada y salida de jornada con marca de tiempo, captura de coordenadas GPS y obtención de dirección de referencia (`ObtenerDireccion.kt`).
+* **Gestión de Órdenes de Trabajo:** Consulta, creación/asignación, seguimiento y actualización de estados de órdenes de mantención para los perfiles de supervisión y operación en terreno.
+* **Registro de Actividades y Evidencia Visual:** Formularios estructurados de avance técnico, observaciones/repuestos y captura o selección de evidencia fotográfica mediante cámara/recursos nativos del dispositivo.
+* **Persistencia Local y Consumo Remoto:** Persistencia local con **Room / SQLite** (`Myapp_database.db`) para soporte offline/sesión, integrada con **Retrofit** para el consumo de servicios REST en entorno de prueba.
 
-### Variables de entorno (`.env` local — no versionado)
-Crea un archivo `.env` en la raíz del proyecto backend (asegurándote de que esté incluido en `.gitignore`):
+---
 
-```env
-DB_USER=postgres
-DB_PASSWORD=tu_password_de_prueba
-DB_NAME=electromechanics_db
-DB_PORT=5432
-```
-### Levantamiento de servicios
-1. Verifica que el archivo `.env` exista en la raíz del módulo correspondiente y no esté rastreado por Git.
-2. Levanta los contenedores con Docker Compose desde la carpeta del servicio/proyecto:
-   ```bash
-   docker compose up -d --build
+## Herramientas y Tecnologías
 
-3. Comprueba el estado de los contenedores y los logs del servicio antes de realizar pruebas desde la aplicación móvil:
-   ```bash
-   docker compose ps
-   docker compose logs -f
+* **Lenguaje:** Kotlin
+* **Entorno de Desarrollo:** Android Studio
+* **Interfaz de Usuario:** Jetpack Compose y Material Design 3
+* **Arquitectura:** MVVM (*Model-View-ViewModel*)
+* **Persistencia Local:** Room / SQLite (`Myapp_database.db`)
+* **Consumo de Servicios Web:** Retrofit (integración con microservicios backend en entorno de prueba/simulación)
+* **Control de Versiones y Gestión:** Git / GitHub y Trello
+* **Recursos Nativos:** Cámara nativa y geolocalización (GPS)
+* **Firma y Empaquetado Release:** Generación de `app-release.apk` mediante almacén de claves (`mykeyApp.jks`) y reglas de retención (`rules.keep`)
+
+---
+
+## Entorno de Prueba y Datos Ficticios
+
+* Las pruebas funcionales, demostraciones en emulador o dispositivo físico y validaciones de flujo se ejecutan sobre un **entorno de prueba** con microservicios y bases de datos de demostración.
+* No se utilizan datos reales de clientes, trabajadores ni credenciales productivas; los registros de prueba (como usuarios, RUTs o fichas de servicio) son ficticios y anonimizados.
+* Los archivos sensibles o de firma local se resguardan fuera de exposición pública conforme a las reglas de `.gitignore`.
+
+---
+
+## Compilación, Pruebas y Empaquetado Release
+
+### Ejecución y pruebas
+1. Abre el proyecto en **Android Studio** y sincroniza Gradle.
+2. Ejecuta la app en un emulador o dispositivo físico Android con datos de prueba.
+3. Corre las pruebas unitarias e instrumentadas (`app/src/test` y `app/src/androidTest`) para comprobar los flujos principales.
+
+### Generación del APK firmado en modo Release
+* La compilación en variante `release` genera `app/release/app-release.apk` utilizando la configuración de firma con `mykeyApp.jks` y las reglas definidas en `app/src/main/keepRules/rules.keep`.
